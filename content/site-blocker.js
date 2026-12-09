@@ -54,7 +54,7 @@ function replaceHead() {
   viewport.setAttribute("data-ai-ban-owned", "true");
 
   const title = document.createElement("title");
-  title.textContent = "AI site blocked — AI Ban";
+  title.textContent = "AI site blocked — Internet Sanity";
   title.setAttribute("data-ai-ban-owned", "true");
 
   document.head.replaceChildren(charset, viewport, title);
@@ -148,7 +148,7 @@ async function checkCurrentPage() {
       await renderBlockedPage();
     } catch (error) {
       blockingStarted = false;
-      console.error("AI Ban could not render the blocked page.", error);
+      console.error("Internet Sanity could not render the blocked page.", error);
     }
   }
 }

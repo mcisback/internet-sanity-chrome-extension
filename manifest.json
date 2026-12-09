@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "AI Ban",
+  "name": "Internet Sanity",
   "version": "1.1.0",
-  "description": "Remove AI from your browsing experience by blocking major AI websites and Google AI Overviews.",
+  "description": "Bring sanity back to the internet by blocking major AI websites and removing Google AI Overviews.",
   "permissions": [
     "storage"
   ],
@@ -13,7 +13,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "AI Ban",
+    "default_title": "Internet Sanity",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
