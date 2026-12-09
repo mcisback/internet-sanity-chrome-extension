@@ -73,7 +73,8 @@ The porn blocker covers a large built-in list of adult sites, including:
 - Hentai, adult comics, JAV, adult games, and adult communities
 
 Subdomains are blocked automatically. The porn blocker can be enabled or
-disabled independently from every other protection.
+disabled independently from every other protection. Blocked adult sites show
+the direct reminder: **“Stop Jerking Off.”**
 
 ## Install locally
 
@@ -83,9 +84,9 @@ disabled independently from every other protection.
 4. Select **Load unpacked**.
 5. Choose this project folder.
 
-Pin **Internet Sanity** to the Chrome toolbar to access its controls. Website
-blocking and Google AI Overview removal can be enabled or disabled
-independently.
+Pin **Internet Sanity** to the Chrome toolbar to access its controls. AI
+website blocking, Google AI Overview removal, distraction blocking, and adult
+content blocking can be configured independently.
 
 ## How it works
 
