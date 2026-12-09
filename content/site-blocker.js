@@ -17,12 +17,240 @@ const BLOCKED_DOMAINS = [
   "chat.huggingface.co"
 ];
 
-let blockingStarted = false;
+const ADULT_DOMAINS = [
+  // Creator subscriptions and marketplaces
+  "onlyfans.com",
+  "fansly.com",
+  "fanvue.com",
+  "loyalfans.com",
+  "justfor.fans",
+  "manyvids.com",
+  "fancentro.com",
+  "clips4sale.com",
+  "iwantclips.com",
+  "apclips.com",
+  "admireme.vip",
+  "unlockd.me",
+  "mym.fans",
+  "frisk.chat",
+  "pocketstars.com",
+  "ismygirl.com",
+  "bentbox.co",
+  "faphouse.com",
+  "slushy.com",
 
-function isBlockedHostname(hostname) {
-  return BLOCKED_DOMAINS.some(
-    (domain) => hostname === domain || hostname.endsWith(`.${domain}`)
-  );
+  // Video and image sites
+  "pornhub.com",
+  "xvideos.com",
+  "xnxx.com",
+  "xhamster.com",
+  "redtube.com",
+  "youporn.com",
+  "tube8.com",
+  "spankbang.com",
+  "eporner.com",
+  "tnaflix.com",
+  "drtuber.com",
+  "beeg.com",
+  "thumbzilla.com",
+  "hqporner.com",
+  "porntrex.com",
+  "porn.com",
+  "pornmd.com",
+  "porndig.com",
+  "pornone.com",
+  "porn300.com",
+  "gotporn.com",
+  "inporn.com",
+  "daftsex.com",
+  "noodlemagazine.com",
+  "xfreehd.com",
+  "pornhat.com",
+  "porntube.com",
+  "sexvid.xxx",
+  "upornia.com",
+  "porngo.com",
+  "pornflip.com",
+  "fapvid.com",
+  "theync.com",
+  "shooshtime.com",
+  "slutload.com",
+  "madthumbs.com",
+  "xozilla.com",
+  "txxx.com",
+  "netfapx.com",
+  "anyporn.com",
+  "pornhits.com",
+  "pornhd.com",
+  "hdzog.com",
+  "4tube.com",
+  "sunporno.com",
+  "nuvid.com",
+  "empflix.com",
+  "fuq.com",
+  "alohatube.com",
+  "yourlust.com",
+  "pornrox.com",
+  "pornoxo.com",
+  "pornmz.com",
+  "lobstertube.com",
+  "perfectgirls.net",
+  "redgifs.com",
+  "erome.com",
+  "motherless.com",
+  "imagefap.com",
+  "sex.com",
+  "fapello.com",
+
+  // Live cams
+  "chaturbate.com",
+  "stripchat.com",
+  "livejasmin.com",
+  "myfreecams.com",
+  "camsoda.com",
+  "bongacams.com",
+  "flirt4free.com",
+  "streamate.com",
+  "cam4.com",
+  "jerkmate.com",
+  "cams.com",
+  "imlive.com",
+  "skyprivate.com",
+  "camwhores.tv",
+  "camcontacts.com",
+  "xlovecam.com",
+  "camplace.com",
+  "cherry.tv",
+  "flirtback.com",
+
+  // Studios and premium networks
+  "brazzers.com",
+  "bangbros.com",
+  "realitykings.com",
+  "naughtyamerica.com",
+  "mofos.com",
+  "digitalplayground.com",
+  "twistys.com",
+  "teamskeet.com",
+  "babes.com",
+  "adulttime.com",
+  "kink.com",
+  "evilangel.com",
+  "playboy.com",
+  "penthouse.com",
+  "hustler.com",
+  "dorcel.com",
+  "blacked.com",
+  "tushy.com",
+  "vixen.com",
+  "deeper.com",
+  "slayed.com",
+  "sexart.com",
+  "metart.com",
+  "heavyr.com",
+  "fakehub.com",
+  "family-strokes.com",
+  "hardx.com",
+  "newsensations.com",
+  "devilsfilm.com",
+  "girlfriendsfilms.com",
+  "puretaboo.com",
+  "adultdvdempire.com",
+
+  // Hentai, adult comics, and adult games
+  "nhentai.net",
+  "hanime.tv",
+  "hentaihaven.xxx",
+  "hentaifox.com",
+  "hentai2read.com",
+  "tsumino.com",
+  "hitomi.la",
+  "e-hentai.org",
+  "exhentai.org",
+  "rule34.xxx",
+  "rule34video.com",
+  "gelbooru.com",
+  "xbooru.com",
+  "sankakucomplex.com",
+  "hentai-foundry.com",
+  "fakku.net",
+  "doujins.com",
+  "pururin.to",
+  "simply-hentai.com",
+  "hentaistream.com",
+  "hentai.xxx",
+  "hentai.name",
+  "hentaihere.com",
+  "hentaipros.com",
+  "hentaicity.com",
+  "hentaigasm.com",
+  "hentaiempire.com",
+  "nutaku.net",
+  "f95zone.to",
+  "sexlikereal.com",
+
+  // JAV sites
+  "javlibrary.com",
+  "jav.guru",
+  "javdb.com",
+  "missav.com",
+  "supjav.com",
+  "javplayer.me",
+  "javcl.com",
+  "javbus.com",
+  "javmost.com",
+  "vjav.com",
+  "javhd.com",
+
+  // Adult communities and stories
+  "fetlife.com",
+  "literotica.com",
+  "asstr.org",
+  "lushstories.com",
+  "sexstories.com"
+];
+
+let blockingStarted = false;
+let checkInProgress = false;
+let lastSeenUrl = location.href;
+
+function hostnameMatches(hostname, domain) {
+  return hostname === domain || hostname.endsWith(`.${domain}`);
+}
+
+function getBlockingSettingKey(url) {
+  if (
+    BLOCKED_DOMAINS.some(
+      (domain) => hostnameMatches(url.hostname, domain)
+    )
+  ) {
+    return "siteBlockingEnabled";
+  }
+
+  if (hostnameMatches(url.hostname, "instagram.com")) {
+    return "instagramBlockingEnabled";
+  }
+
+  if (
+    hostnameMatches(url.hostname, "youtube.com") &&
+    (url.pathname === "/shorts" || url.pathname.startsWith("/shorts/"))
+  ) {
+    return "youtubeShortsBlockingEnabled";
+  }
+
+  if (hostnameMatches(url.hostname, "tiktok.com")) {
+    return "tiktokBlockingEnabled";
+  }
+
+  if (
+    ADULT_DOMAINS.some(
+      (domain) => hostnameMatches(url.hostname, domain)
+    )
+  ) {
+    return "pornBlockingEnabled";
+  }
+
+  return null;
 }
 
 async function getBody() {
@@ -54,7 +282,7 @@ function replaceHead() {
   viewport.setAttribute("data-ai-ban-owned", "true");
 
   const title = document.createElement("title");
-  title.textContent = "AI site blocked — Internet Sanity";
+  title.textContent = "Site blocked — Internet Sanity";
   title.setAttribute("data-ai-ban-owned", "true");
 
   document.head.replaceChildren(charset, viewport, title);
@@ -127,29 +355,49 @@ async function renderBlockedPage() {
 }
 
 async function checkCurrentPage() {
+  const checkedUrl = location.href;
+  const settingKey = getBlockingSettingKey(new URL(checkedUrl));
+
   if (
     blockingStarted ||
+    checkInProgress ||
     document.body?.hasAttribute("data-ai-ban-page") ||
-    !isBlockedHostname(location.hostname)
+    !settingKey
   ) {
     return;
   }
 
-  const settings = await chrome.storage.local.get([
-    "siteBlockingEnabled",
-    "protectionEnabled"
-  ]);
-  const siteBlockingEnabled =
-    settings.siteBlockingEnabled ?? settings.protectionEnabled ?? true;
+  checkInProgress = true;
 
-  if (siteBlockingEnabled) {
-    blockingStarted = true;
-    try {
-      await renderBlockedPage();
-    } catch (error) {
-      blockingStarted = false;
-      console.error("Internet Sanity could not render the blocked page.", error);
+  try {
+    const settings = await chrome.storage.local.get(
+      settingKey === "siteBlockingEnabled"
+        ? [settingKey, "protectionEnabled"]
+        : [settingKey]
+    );
+    const blockingEnabled =
+      settingKey === "siteBlockingEnabled"
+        ? settings.siteBlockingEnabled ?? settings.protectionEnabled ?? true
+        : settings[settingKey] ?? true;
+
+    if (blockingEnabled && location.href === checkedUrl) {
+      blockingStarted = true;
+      try {
+        await renderBlockedPage();
+      } catch (error) {
+        blockingStarted = false;
+        console.error(
+          "Internet Sanity could not render the blocked page.",
+          error
+        );
+      }
     }
+  } finally {
+    checkInProgress = false;
+  }
+
+  if (location.href !== checkedUrl) {
+    checkCurrentPage();
   }
 }
 
@@ -160,12 +408,34 @@ chrome.runtime.onMessage.addListener((message) => {
 });
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
+  const blockingSettings = [
+    "siteBlockingEnabled",
+    "instagramBlockingEnabled",
+    "youtubeShortsBlockingEnabled",
+    "tiktokBlockingEnabled",
+    "pornBlockingEnabled"
+  ];
+
   if (
     areaName === "local" &&
-    changes.siteBlockingEnabled?.newValue === true
+    blockingSettings.some((key) => changes[key]?.newValue === true)
   ) {
     checkCurrentPage();
   }
 });
+
+const routeObserver = new MutationObserver(() => {
+  if (location.href === lastSeenUrl) return;
+
+  lastSeenUrl = location.href;
+  checkCurrentPage();
+});
+
+routeObserver.observe(document.documentElement, {
+  childList: true,
+  subtree: true
+});
+
+window.addEventListener("popstate", checkCurrentPage);
 
 checkCurrentPage();

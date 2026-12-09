@@ -3,6 +3,10 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
     await chrome.storage.local.set({
       siteBlockingEnabled: true,
       aiOverviewEnabled: true,
+      instagramBlockingEnabled: true,
+      youtubeShortsBlockingEnabled: true,
+      tiktokBlockingEnabled: true,
+      pornBlockingEnabled: true,
       blockedCount: 0
     });
     return;
@@ -11,7 +15,11 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   const settings = await chrome.storage.local.get([
     "siteBlockingEnabled",
     "protectionEnabled",
-    "aiOverviewEnabled"
+    "aiOverviewEnabled",
+    "instagramBlockingEnabled",
+    "youtubeShortsBlockingEnabled",
+    "tiktokBlockingEnabled",
+    "pornBlockingEnabled"
   ]);
 
   const updates = {};
@@ -20,6 +28,18 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   }
   if (settings.aiOverviewEnabled === undefined) {
     updates.aiOverviewEnabled = true;
+  }
+  if (settings.instagramBlockingEnabled === undefined) {
+    updates.instagramBlockingEnabled = true;
+  }
+  if (settings.youtubeShortsBlockingEnabled === undefined) {
+    updates.youtubeShortsBlockingEnabled = true;
+  }
+  if (settings.tiktokBlockingEnabled === undefined) {
+    updates.tiktokBlockingEnabled = true;
+  }
+  if (settings.pornBlockingEnabled === undefined) {
+    updates.pornBlockingEnabled = true;
   }
 
   if (Object.keys(updates).length > 0) {

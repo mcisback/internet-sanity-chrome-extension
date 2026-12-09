@@ -15,6 +15,8 @@ The goal is simple: make the internet feel useful and human again.
 - Replaces blocked pages with a clean, distraction-free message
 - Blocks already-open AI tabs as soon as they become active
 - Removes Google AI Overviews from supported Google Search domains
+- Blocks Instagram, YouTube Shorts, and TikTok with a separate control for each
+- Blocks major adult websites with a dedicated porn-blocker control
 - Provides separate controls for website blocking and AI Overview removal
 - Stores settings and the blocked-visit count locally
 
@@ -26,12 +28,14 @@ Internet Sanity is intended to:
 - Remove Google AI Overviews
 - Hide reels and other short-form, infinite-scroll feeds
 - Filter intrusive, low-value, and AI-generated noise
+- Block porn and adult creator-subscription platforms
 - Give people simple controls over what they want removed
 
-AI website blocking and Google AI Overview removal are available now. Reel and
-broader noise blocking are part of the planned scope.
+AI website blocking, Google AI Overview removal, and controls for Instagram,
+YouTube Shorts, TikTok, and adult websites are available now. Broader noise
+blocking remains part of the planned scope.
 
-## Blocked websites
+## Blocked AI websites
 
 - ChatGPT and OpenAI
 - Claude and Anthropic
@@ -48,6 +52,28 @@ broader noise blocking are part of the planned scope.
 - HuggingChat
 
 Subdomains of these services are blocked too.
+
+## Distraction blocking
+
+- Instagram
+- YouTube Shorts (without blocking the rest of YouTube)
+- TikTok
+
+Each service can be enabled or disabled independently from the extension
+popup.
+
+## Adult content blocking
+
+The porn blocker covers a large built-in list of adult sites, including:
+
+- Major tube sites such as Pornhub, XVideos, XNXX, and xHamster
+- Creator platforms such as OnlyFans, Fansly, Fanvue, and LoyalFans
+- Live-cam websites
+- Adult studios and premium networks
+- Hentai, adult comics, JAV, adult games, and adult communities
+
+Subdomains are blocked automatically. The porn blocker can be enabled or
+disabled independently from every other protection.
 
 ## Install locally
 

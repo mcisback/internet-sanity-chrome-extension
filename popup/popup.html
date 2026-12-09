@@ -14,7 +14,7 @@
           <h1>Internet Sanity</h1>
           <p id="status">Protection is active</p>
         </div>
-        <label class="switch" aria-label="Toggle protection">
+        <label class="switch" aria-label="Toggle AI website blocking">
           <input id="protection-toggle" type="checkbox" />
           <span class="slider"></span>
         </label>
@@ -40,7 +40,51 @@
         </label>
       </section>
 
-      <p class="hint" id="hint">Control AI websites and search separately.</p>
+      <section class="setting">
+        <div>
+          <strong>Instagram</strong>
+          <p id="instagram-status">Blocked</p>
+        </div>
+        <label class="switch" aria-label="Toggle Instagram blocking">
+          <input id="instagram-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <section class="setting">
+        <div>
+          <strong>YouTube Shorts</strong>
+          <p id="youtube-shorts-status">Blocked</p>
+        </div>
+        <label class="switch" aria-label="Toggle YouTube Shorts blocking">
+          <input id="youtube-shorts-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <section class="setting">
+        <div>
+          <strong>TikTok</strong>
+          <p id="tiktok-status">Blocked</p>
+        </div>
+        <label class="switch" aria-label="Toggle TikTok blocking">
+          <input id="tiktok-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <section class="setting">
+        <div>
+          <strong>Porn blocker</strong>
+          <p id="porn-status">Blocked</p>
+        </div>
+        <label class="switch" aria-label="Toggle porn website blocking">
+          <input id="porn-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <p class="hint" id="hint">Choose what you want removed from the web.</p>
     </main>
     <script src="popup.js"></script>
   </body>
