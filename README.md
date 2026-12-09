@@ -1,6 +1,6 @@
 # Internet Sanity
 
-![Internet Sanity — Take back the web](assets/ai-ban-hero.png)
+![Internet Sanity — Bring sanity back to the internet](assets/internet-sanity-hero.png)
 
 **Bring sanity back to the internet.** Internet Sanity is a Chrome extension
 for removing the addictive, synthetic, and distracting parts of the modern
