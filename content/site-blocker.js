@@ -309,7 +309,7 @@ function replaceHead() {
   headObserver.observe(document.head, { childList: true });
 }
 
-async function renderBlockedPage() {
+async function renderBlockedPage(settingKey) {
   window.stop();
 
   const htmlResponse = await fetch(
@@ -319,6 +319,9 @@ async function renderBlockedPage() {
 
   const template = new DOMParser().parseFromString(html, "text/html");
   template.querySelectorAll("script").forEach((script) => script.remove());
+  if (settingKey === "pornBlockingEnabled") {
+    template.querySelector("h1").textContent = "Stop Jerking Off";
+  }
 
   for (const attribute of [...document.documentElement.attributes]) {
     document.documentElement.removeAttribute(attribute.name);
@@ -383,7 +386,7 @@ async function checkCurrentPage() {
     if (blockingEnabled && location.href === checkedUrl) {
       blockingStarted = true;
       try {
-        await renderBlockedPage();
+        await renderBlockedPage(settingKey);
       } catch (error) {
         blockingStarted = false;
         console.error(
