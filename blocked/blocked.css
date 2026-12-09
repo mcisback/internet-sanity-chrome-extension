@@ -97,11 +97,6 @@ body[data-ai-ban-page] button:hover {
   transform: translateY(-1px);
 }
 
-body[data-ai-ban-page] button.secondary {
-  background: transparent;
-  color: #172019;
-}
-
 body[data-ai-ban-page] .count {
   margin-top: 35px;
   color: #7a827c;

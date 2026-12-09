@@ -17,6 +17,8 @@ const BLOCKED_DOMAINS = [
   "chat.huggingface.co"
 ];
 
+let blockingStarted = false;
+
 function isBlockedHostname(hostname) {
   return BLOCKED_DOMAINS.some(
     (domain) => hostname === domain || hostname.endsWith(`.${domain}`)
@@ -107,27 +109,63 @@ async function renderBlockedPage() {
   chrome.runtime
     .sendMessage({ type: "AI_BAN_BLOCKED" })
     .then(({ blockedCount }) => {
-      count.textContent = blockedCount.toLocaleString();
+      if (count) {
+        count.textContent = blockedCount.toLocaleString();
+      }
     });
 
-  document.getElementById("back").addEventListener("click", () => {
-    if (history.length > 1) {
-      history.back();
-    } else {
-      location.href = "about:blank";
+  const backButton = document.getElementById("back");
+  if (backButton) {
+    backButton.addEventListener("click", () => {
+      if (history.length > 1) {
+        history.back();
+      } else {
+        location.href = "about:blank";
+      }
+    });
+  }
+}
+
+async function checkCurrentPage() {
+  if (
+    blockingStarted ||
+    document.body?.hasAttribute("data-ai-ban-page") ||
+    !isBlockedHostname(location.hostname)
+  ) {
+    return;
+  }
+
+  const settings = await chrome.storage.local.get([
+    "siteBlockingEnabled",
+    "protectionEnabled"
+  ]);
+  const siteBlockingEnabled =
+    settings.siteBlockingEnabled ?? settings.protectionEnabled ?? true;
+
+  if (siteBlockingEnabled) {
+    blockingStarted = true;
+    try {
+      await renderBlockedPage();
+    } catch (error) {
+      blockingStarted = false;
+      console.error("AI Ban could not render the blocked page.", error);
     }
-  });
-
-  document.getElementById("pause").addEventListener("click", async () => {
-    await chrome.storage.local.set({ protectionEnabled: false });
-    location.reload();
-  });
+  }
 }
 
-if (isBlockedHostname(location.hostname)) {
-  chrome.storage.local
-    .get({ protectionEnabled: true })
-    .then(({ protectionEnabled }) => {
-      if (protectionEnabled) renderBlockedPage();
-    });
-}
+chrome.runtime.onMessage.addListener((message) => {
+  if (message.type === "AI_BAN_CHECK_PAGE") {
+    checkCurrentPage();
+  }
+});
+
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (
+    areaName === "local" &&
+    changes.siteBlockingEnabled?.newValue === true
+  ) {
+    checkCurrentPage();
+  }
+});
+
+checkCurrentPage();

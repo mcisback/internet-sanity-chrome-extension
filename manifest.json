@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI Ban",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Remove AI from your browsing experience by blocking major AI websites and Google AI Overviews.",
   "permissions": [
     "storage"

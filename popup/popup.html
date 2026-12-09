@@ -27,10 +27,20 @@
 
       <section class="features">
         <div><span class="check">✓</span> Major AI websites blocked</div>
-        <div><span class="check">✓</span> Google AI Overviews hidden</div>
       </section>
 
-      <p class="hint" id="hint">Browse without AI-generated distractions.</p>
+      <section class="setting">
+        <div>
+          <strong>Google AI Overviews</strong>
+          <p id="overview-status">Hidden from search results</p>
+        </div>
+        <label class="switch" aria-label="Toggle Google AI Overviews">
+          <input id="overview-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <p class="hint" id="hint">Control AI websites and search separately.</p>
     </main>
     <script src="popup.js"></script>
   </body>

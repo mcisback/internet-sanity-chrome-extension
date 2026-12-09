@@ -121,6 +121,25 @@ input:checked + .slider::before {
   font-size: 13px;
 }
 
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #d7d4cb;
+}
+
+.setting strong {
+  font-size: 13px;
+}
+
+.setting p {
+  margin: 3px 0 0;
+  color: #69736c;
+  font-size: 11px;
+}
+
 .check {
   display: inline-grid;
   place-items: center;

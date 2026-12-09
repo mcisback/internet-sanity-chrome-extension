@@ -13,8 +13,3 @@ document.getElementById("back").addEventListener("click", () => {
     location.href = "about:blank";
   }
 });
-
-document.getElementById("pause").addEventListener("click", async () => {
-  await chrome.storage.local.set({ protectionEnabled: false });
-  location.reload();
-});

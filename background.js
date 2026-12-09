@@ -1,9 +1,29 @@
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   if (reason === "install") {
     await chrome.storage.local.set({
-      protectionEnabled: true,
+      siteBlockingEnabled: true,
+      aiOverviewEnabled: true,
       blockedCount: 0
     });
+    return;
+  }
+
+  const settings = await chrome.storage.local.get([
+    "siteBlockingEnabled",
+    "protectionEnabled",
+    "aiOverviewEnabled"
+  ]);
+
+  const updates = {};
+  if (settings.siteBlockingEnabled === undefined) {
+    updates.siteBlockingEnabled = settings.protectionEnabled ?? true;
+  }
+  if (settings.aiOverviewEnabled === undefined) {
+    updates.aiOverviewEnabled = true;
+  }
+
+  if (Object.keys(updates).length > 0) {
+    await chrome.storage.local.set(updates);
   }
 });
 
@@ -17,4 +37,13 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     });
     return true;
   }
+});
+
+chrome.tabs.onActivated.addListener(({ tabId }) => {
+  chrome.tabs
+    .sendMessage(tabId, { type: "AI_BAN_CHECK_PAGE" })
+    .catch(() => {
+      // Chrome internal pages and tabs loaded before installation have no
+      // content script to receive the message.
+    });
 });

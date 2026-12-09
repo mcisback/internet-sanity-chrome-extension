@@ -1,5 +1,6 @@
 const STYLE_ID = "ai-ban-google-styles";
 const HIDDEN_ATTRIBUTE = "data-ai-ban-hidden";
+let cleanupObserver = null;
 
 const knownSelectors = [
   '[data-attrid*="AIOverview" i]',
@@ -72,10 +73,12 @@ function removeAIOverviews(root = document) {
 }
 
 function startCleanup() {
+  if (cleanupObserver) return;
+
   installStyles();
   removeAIOverviews();
 
-  const observer = new MutationObserver((mutations) => {
+  cleanupObserver = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       for (const node of mutation.addedNodes) {
         if (node.nodeType === Node.ELEMENT_NODE) {
@@ -85,14 +88,33 @@ function startCleanup() {
     }
   });
 
-  observer.observe(document.documentElement, {
+  cleanupObserver.observe(document.documentElement, {
     childList: true,
     subtree: true
   });
 }
 
-chrome.storage.local.get({ protectionEnabled: true }).then(
-  ({ protectionEnabled }) => {
-    if (protectionEnabled) startCleanup();
+function stopCleanup() {
+  cleanupObserver?.disconnect();
+  cleanupObserver = null;
+  document.getElementById(STYLE_ID)?.remove();
+  document.querySelectorAll(`[${HIDDEN_ATTRIBUTE}]`).forEach((element) => {
+    element.removeAttribute(HIDDEN_ATTRIBUTE);
+  });
+}
+
+chrome.storage.local.get({ aiOverviewEnabled: true }).then(
+  ({ aiOverviewEnabled }) => {
+    if (aiOverviewEnabled) startCleanup();
   }
 );
+
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName !== "local" || !changes.aiOverviewEnabled) return;
+
+  if (changes.aiOverviewEnabled.newValue) {
+    startCleanup();
+  } else {
+    stopCleanup();
+  }
+});
