@@ -1,0 +1,113 @@
+body[data-ai-ban-page] {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #172019;
+  background: #f3f0e7;
+}
+
+body[data-ai-ban-page],
+body[data-ai-ban-page] * {
+  box-sizing: border-box;
+}
+
+body[data-ai-ban-page] {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.9), transparent 28rem),
+    #f3f0e7;
+}
+
+body[data-ai-ban-page] main {
+  width: min(90vw, 620px);
+  text-align: center;
+}
+
+body[data-ai-ban-page] .symbol {
+  position: relative;
+  display: grid;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 26px;
+  border: 6px solid #18211a;
+  border-radius: 50%;
+  place-items: center;
+}
+
+body[data-ai-ban-page] .symbol::after {
+  position: absolute;
+  width: 118px;
+  height: 7px;
+  border-radius: 5px;
+  background: #c73b31;
+  content: "";
+  transform: rotate(-45deg);
+}
+
+body[data-ai-ban-page] .symbol span {
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+}
+
+body[data-ai-ban-page] .eyebrow {
+  color: #b43931;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+body[data-ai-ban-page] h1 {
+  margin: 10px 0 14px;
+  font-size: clamp(38px, 7vw, 62px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+body[data-ai-ban-page] .description {
+  max-width: 500px;
+  margin: 0 auto;
+  color: #59635c;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+body[data-ai-ban-page] .actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+body[data-ai-ban-page] button {
+  padding: 12px 20px;
+  border: 1px solid #172019;
+  border-radius: 8px;
+  background: #172019;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+body[data-ai-ban-page] button:hover {
+  transform: translateY(-1px);
+}
+
+body[data-ai-ban-page] button.secondary {
+  background: transparent;
+  color: #172019;
+}
+
+body[data-ai-ban-page] .count {
+  margin-top: 35px;
+  color: #7a827c;
+  font-size: 12px;
+}
+
+body[data-ai-ban-page] .count strong {
+  color: #59635c;
+}

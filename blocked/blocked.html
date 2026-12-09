@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI site blocked — AI Ban</title>
+    <link rel="stylesheet" href="blocked.css" />
+  </head>
+  <body data-ai-ban-page="true">
+    <main>
+      <div class="symbol" aria-hidden="true"><span>AI</span></div>
+      <p class="eyebrow">AI BAN</p>
+      <h1>This AI site is blocked.</h1>
+      <p class="description">
+        You chose a web without AI-generated distractions. Take a breath, then
+        head somewhere human.
+      </p>
+      <div class="actions">
+        <button id="back" type="button">Go back</button>
+        <button id="pause" class="secondary" type="button">
+          Pause protection
+        </button>
+      </div>
+      <p class="count"><strong id="blocked-count">—</strong> visits blocked</p>
+    </main>
+    <script src="blocked.js"></script>
+  </body>
+</html>

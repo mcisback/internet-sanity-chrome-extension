@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Ban</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="mark" aria-hidden="true">AI</div>
+        <div>
+          <h1>AI Ban</h1>
+          <p id="status">Protection is active</p>
+        </div>
+        <label class="switch" aria-label="Toggle protection">
+          <input id="protection-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="stat">
+        <strong id="blocked-count">0</strong>
+        <span>blocked visits</span>
+      </section>
+
+      <section class="features">
+        <div><span class="check">✓</span> Major AI websites blocked</div>
+        <div><span class="check">✓</span> Google AI Overviews hidden</div>
+      </section>
+
+      <p class="hint" id="hint">Browse without AI-generated distractions.</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
