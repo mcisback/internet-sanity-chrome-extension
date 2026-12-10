@@ -1,10 +1,12 @@
-const toggle = document.getElementById("protection-toggle");
+const extensionToggle = document.getElementById("extension-toggle");
+const siteToggle = document.getElementById("site-toggle");
 const overviewToggle = document.getElementById("overview-toggle");
 const instagramToggle = document.getElementById("instagram-toggle");
 const youtubeShortsToggle = document.getElementById("youtube-shorts-toggle");
 const tiktokToggle = document.getElementById("tiktok-toggle");
 const pornToggle = document.getElementById("porn-toggle");
 const status = document.getElementById("status");
+const siteStatus = document.getElementById("site-status");
 const overviewStatus = document.getElementById("overview-status");
 const instagramStatus = document.getElementById("instagram-status");
 const youtubeShortsStatus = document.getElementById("youtube-shorts-status");
@@ -12,12 +14,24 @@ const tiktokStatus = document.getElementById("tiktok-status");
 const pornStatus = document.getElementById("porn-status");
 const count = document.getElementById("blocked-count");
 
-function render(enabled) {
-  toggle.checked = enabled;
+const settingToggles = [
+  siteToggle,
+  overviewToggle,
+  instagramToggle,
+  youtubeShortsToggle,
+  tiktokToggle,
+  pornToggle
+];
+
+function renderExtension(enabled) {
+  extensionToggle.checked = enabled;
   status.textContent = enabled
-    ? "AI website blocking is active"
-    : "AI website blocking is paused";
+    ? "All protections are active"
+    : "All protections are paused";
   document.body.classList.toggle("paused", !enabled);
+  settingToggles.forEach((settingToggle) => {
+    settingToggle.disabled = !enabled;
+  });
 }
 
 function renderOverview(enabled) {
@@ -34,6 +48,7 @@ function renderSite(toggleElement, statusElement, enabled) {
 
 chrome.storage.local
   .get([
+    "extensionEnabled",
     "siteBlockingEnabled",
     "protectionEnabled",
     "aiOverviewEnabled",
@@ -44,6 +59,7 @@ chrome.storage.local
     "blockedCount"
   ])
   .then((settings) => {
+    const extensionEnabled = settings.extensionEnabled ?? true;
     const siteBlockingEnabled =
       settings.siteBlockingEnabled ?? settings.protectionEnabled ?? true;
     const aiOverviewEnabled = settings.aiOverviewEnabled ?? true;
@@ -54,7 +70,8 @@ chrome.storage.local
     const tiktokBlockingEnabled = settings.tiktokBlockingEnabled ?? true;
     const pornBlockingEnabled = settings.pornBlockingEnabled ?? true;
 
-    render(siteBlockingEnabled);
+    renderExtension(extensionEnabled);
+    renderSite(siteToggle, siteStatus, siteBlockingEnabled);
     renderOverview(aiOverviewEnabled);
     renderSite(
       instagramToggle,
@@ -71,9 +88,15 @@ chrome.storage.local
     count.textContent = (settings.blockedCount ?? 0).toLocaleString();
   });
 
-toggle.addEventListener("change", async () => {
-  const siteBlockingEnabled = toggle.checked;
-  render(siteBlockingEnabled);
+extensionToggle.addEventListener("change", async () => {
+  const extensionEnabled = extensionToggle.checked;
+  renderExtension(extensionEnabled);
+  await chrome.storage.local.set({ extensionEnabled });
+});
+
+siteToggle.addEventListener("change", async () => {
+  const siteBlockingEnabled = siteToggle.checked;
+  renderSite(siteToggle, siteStatus, siteBlockingEnabled);
   await chrome.storage.local.set({ siteBlockingEnabled });
 });
 

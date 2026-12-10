@@ -14,8 +14,8 @@
           <h1>Internet Sanity</h1>
           <p id="status">Protection is active</p>
         </div>
-        <label class="switch" aria-label="Toggle AI website blocking">
-          <input id="protection-toggle" type="checkbox" />
+        <label class="switch" aria-label="Toggle all Internet Sanity protections">
+          <input id="extension-toggle" type="checkbox" />
           <span class="slider"></span>
         </label>
       </header>
@@ -25,8 +25,15 @@
         <span>blocked visits</span>
       </section>
 
-      <section class="features">
-        <div><span class="check">✓</span> Major AI websites blocked</div>
+      <section class="setting">
+        <div>
+          <strong>AI websites</strong>
+          <p id="site-status">Blocked</p>
+        </div>
+        <label class="switch" aria-label="Toggle AI website blocking">
+          <input id="site-toggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
       </section>
 
       <section class="setting">

@@ -1,6 +1,7 @@
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   if (reason === "install") {
     await chrome.storage.local.set({
+      extensionEnabled: true,
       siteBlockingEnabled: true,
       aiOverviewEnabled: true,
       instagramBlockingEnabled: true,
@@ -13,6 +14,7 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   }
 
   const settings = await chrome.storage.local.get([
+    "extensionEnabled",
     "siteBlockingEnabled",
     "protectionEnabled",
     "aiOverviewEnabled",
@@ -23,6 +25,9 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   ]);
 
   const updates = {};
+  if (settings.extensionEnabled === undefined) {
+    updates.extensionEnabled = true;
+  }
   if (settings.siteBlockingEnabled === undefined) {
     updates.siteBlockingEnabled = settings.protectionEnabled ?? true;
   }

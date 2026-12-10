@@ -375,15 +375,16 @@ async function checkCurrentPage() {
   try {
     const settings = await chrome.storage.local.get(
       settingKey === "siteBlockingEnabled"
-        ? [settingKey, "protectionEnabled"]
-        : [settingKey]
+        ? ["extensionEnabled", settingKey, "protectionEnabled"]
+        : ["extensionEnabled", settingKey]
     );
+    const extensionEnabled = settings.extensionEnabled ?? true;
     const blockingEnabled =
       settingKey === "siteBlockingEnabled"
         ? settings.siteBlockingEnabled ?? settings.protectionEnabled ?? true
         : settings[settingKey] ?? true;
 
-    if (blockingEnabled && location.href === checkedUrl) {
+    if (extensionEnabled && blockingEnabled && location.href === checkedUrl) {
       blockingStarted = true;
       try {
         await renderBlockedPage(settingKey);
@@ -419,8 +420,23 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     "pornBlockingEnabled"
   ];
 
+  if (areaName !== "local") return;
+
+  const blockedPage = document.body?.hasAttribute("data-ai-ban-page");
+  const currentSetting = getBlockingSettingKey(new URL(location.href));
+
+  if (changes.extensionEnabled?.newValue === false && blockedPage) {
+    location.reload();
+    return;
+  }
+
+  if (changes[currentSetting]?.newValue === false && blockedPage) {
+    location.reload();
+    return;
+  }
+
   if (
-    areaName === "local" &&
+    changes.extensionEnabled?.newValue === true ||
     blockingSettings.some((key) => changes[key]?.newValue === true)
   ) {
     checkCurrentPage();

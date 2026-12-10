@@ -17,6 +17,7 @@ The goal is simple: make the internet feel useful and human again.
 - Removes Google AI Overviews from supported Google Search domains
 - Blocks Instagram, YouTube Shorts, and TikTok with a separate control for each
 - Blocks major adult websites with a dedicated porn-blocker control
+- Includes a master switch to pause or resume every protection
 - Provides separate controls for website blocking and AI Overview removal
 - Stores settings and the blocked-visit count locally
 
@@ -86,7 +87,8 @@ the direct reminder: **“Stop Jerking Off.”**
 
 Pin **Internet Sanity** to the Chrome toolbar to access its controls. AI
 website blocking, Google AI Overview removal, distraction blocking, and adult
-content blocking can be configured independently.
+content blocking can be configured independently. The master switch pauses or
+resumes all protections without changing those individual preferences.
 
 ## How it works
 

@@ -103,18 +103,27 @@ function stopCleanup() {
   });
 }
 
-chrome.storage.local.get({ aiOverviewEnabled: true }).then(
-  ({ aiOverviewEnabled }) => {
-    if (aiOverviewEnabled) startCleanup();
-  }
-);
+async function syncCleanup() {
+  const { extensionEnabled, aiOverviewEnabled } =
+    await chrome.storage.local.get({
+      extensionEnabled: true,
+      aiOverviewEnabled: true
+    });
 
-chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName !== "local" || !changes.aiOverviewEnabled) return;
-
-  if (changes.aiOverviewEnabled.newValue) {
+  if (extensionEnabled && aiOverviewEnabled) {
     startCleanup();
   } else {
     stopCleanup();
   }
+}
+
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (
+    areaName === "local" &&
+    (changes.extensionEnabled || changes.aiOverviewEnabled)
+  ) {
+    syncCleanup();
+  }
 });
+
+syncCleanup();
