@@ -1,5 +1,7 @@
 # Internet Sanity
 
+[![Release v1.4.0](https://img.shields.io/badge/release-v1.4.0-blue.svg)](https://github.com/mcisback/internet-sanity-chrome-extension/releases/tag/v1.4.0)
+
 ![Internet Sanity — Bring sanity back to the internet](assets/internet-sanity-hero.png)
 
 **Bring sanity back to the internet.** Internet Sanity is a Chrome extension
